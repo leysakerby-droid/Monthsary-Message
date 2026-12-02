@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary, Love! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff0f5);
+    color: #a33b65;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px 18px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 45px);
+    margin: 15px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+}
+
+.heart {
+    font-size: 65px;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 28px 22px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #d77a9a40;
+    margin-top: 20px;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+}
+
+.message {
+    line-height: 1.9;
+    color: #784057;
+    font-size: 16px;
+}
+
+button {
+    background: #e75480;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 16px;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c93669;
+}
+
+#letter {
+    display: none;
+    margin-top: 25px;
+    animation: fadeIn 1s;
+}
+
+footer {
+    margin: 35px 0 10px;
+    font-size: 14px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 480px) {
+    .container { padding: 25px 15px; }
+    .card { padding: 23px 17px; }
+    .message { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <div class="heart">💗</div>
+
+    <h1>Happy Monthsary!</h1>
+
+    <p class="subtitle">
+        To my favorite person, my love. ❤️
+    </p>
+
+    <div class="card">
+
+        <h2>🌷 Another Month With You 🌷</h2>
+
+        <p class="message">
+           Happy 8th monthsary sa atin, loveeeloveeeeekoooooooo! Another month na naman po ang nadagdag sa journey natin, and I'm so thankful na hanggang ngayon tayo pa rin ang magkasama. Thank you po for staying with me, for loving me, understanding me, and for making me feel loved in your own little ways. I know hindi naman po palaging masaya ang relationship natin. May times na nagkakaroon tayo ng misunderstandings, tampuhan, and disagreements, pero I'm still grateful kasi kahit ganoon, we continue to learn and understand each other.
+
+I want you to know na I still choose you every day, love. Hindi man po ako perfect na partner, I promise to keep learning how to love you better. I want to make more memories with you, experience more things together, and celebrate many more monthsaries with you. I hope we never get tired of choosing each other and fixing things whenever life gets difficult.
+
+Thank you for being part of my life, love. You make my ordinary days more special just by being there. I hope you always remember how much you mean to me and how grateful I am to have you. Here's to more months, more memories, more laughter, and more love between us.
+
+I love you so muchhh, loveeeloveeeeekoooooooo! Happy 8th monthsary ulit sa atin. More monthsaries to come pooo. Always remember na ikaw at ikaw pa rin ang pipiliin ko. iloveeeeyouuusooomuchhmoreee
+        </p>
+
+        <button onclick="openLetter()">
+            Open Your Love Letter 💌
+        </button>
+
+        <div id="letter">
+            <h2>My Little Promise 💕</h2>
+
+            <p class="message">
+                No matter what happens, I hope we never
+                stop understanding each other.
+
+                Let's grow together, learn together,
+                and continue choosing each other.
+
+                You're one of the most beautiful parts
+                of my life.
+
+                Iloveeeyouuusooomucchh myy wifeeeee! ❤️
+            </p>
+
+            <div style="font-size:40px;margin-top:15px;">
+                💐💗🥹
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with love, just for you. ❤️
+        <br>
+        Forever yours.
+    </footer>
+
+</div>
+
+<script>
+// OPEN LOVE LETTER
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+    startConfetti();
+}
+
+// FLOATING HEARTS
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = ["💗", "💕", "❤️", "💖", "🌸"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 600);
+
+// CONFETTI ANIMATION
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let animationRunning = false;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function startConfetti() {
+    if (animationRunning) return;
+
+    animationRunning = true;
+    pieces = [];
+
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 4 + 2,
+            color: ["#ff4d88", "#ffb6c1", "#ffd700",
+                    "#ffffff", "#ff69b4"][
+                Math.floor(Math.random() * 5)
+            ],
+            rotation: Math.random() * 360
+        });
+    }
+
+    let frames = 0;
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2,
+                         p.size, p.size);
+            ctx.restore();
+
+            p.y += p.speed;
+            p.rotation += 3;
+        });
+
+        frames++;
+
+        if (frames < 250) {
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            animationRunning = false;
+        }
+    }
+
+    animate();
+}
+
+// STARTING CONFETTI
+window.onload = function() {
+    startConfetti();
+};
+</script>
+
+</body>
+</html>
